@@ -83,7 +83,15 @@
             border-top: 2px solid #d7b899;
             color: #8b5e3c;
         }
+                 .hero {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 20px;
+        }      
+        
     </style>
+
 </head>
 
 <body>
@@ -92,6 +100,7 @@
         <p>Свежий кофе каждое утро</p>
         <a class="button" href="#menu">Смотреть меню</a>
     </header>
+    <img class="hero" src="coffee.jpg" alt="Чашка кофе">
     <main>
         <h2 id="menu">Наше меню</h2>
         <ul>
@@ -99,6 +108,7 @@
             <li>Капучино — 220 ₽ <button onclick="addToOrder(220)">+</button></li>
             <li>Латте — 240 ₽ <button onclick="addToOrder(240)">+</button></li>
             <li>Какао — 200 ₽ <button onclick="addToOrder(200)">+</button></li>
+            <li>Раф — 280 ₽ <button onclick="addToOrder(280)">+</button></li>
             <li>Американо — 160 ₽ <button onclick="addToOrder(160)">+</button></li>
             <li>Чай с мятой — 140 ₽ <button onclick="addToOrder(140)">+</button></li>
             <li>Чизкейк — 250 ₽ <button onclick="addToOrder(250)">+</button></li>
