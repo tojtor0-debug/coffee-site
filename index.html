@@ -49,6 +49,10 @@
             color: #3b2a20;
         }
 
+        li small {
+            color: #6f4e37;
+        }
+
         li button {
             float: right;
             background-color: #6f4e37;
@@ -85,6 +89,23 @@
             cursor: pointer;
         }
 
+        .checkout {
+            background-color: #6f4e37;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .contacts {
+            background-color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 20px;
+            line-height: 1.6;
+        }
+
         footer {
             text-align: center;
             margin-top: 30px;
@@ -105,21 +126,29 @@
     <main>
         <h2 id="menu">Наше меню</h2>
         <ul>
-            <li>Эспрессо — 150 ₽ <button onclick="addToOrder(150)">+</button></li>
-            <li>Капучино — 220 ₽ <button onclick="addToOrder(220)">+</button></li>
-            <li>Латте — 240 ₽ <button onclick="addToOrder(240)">+</button></li>
-            <li>Какао — 200 ₽ <button onclick="addToOrder(200)">+</button></li>
-            <li>Раф — 280 ₽ <button onclick="addToOrder(280)">+</button></li>
-            <li>Американо — 160 ₽ <button onclick="addToOrder(160)">+</button></li>
-            <li>Чай с мятой — 140 ₽ <button onclick="addToOrder(140)">+</button></li>
-            <li>Чизкейк — 250 ₽ <button onclick="addToOrder(250)">+</button></li>
+            <li>Эспрессо — 150 ₽ <button onclick="addToOrder(150)">+</button><br><small>Крепкий и насыщенный кофе с плотной пенкой.</small></li>
+            <li>Капучино — 220 ₽ <button onclick="addToOrder(220)">+</button><br><small>Нежный кофе с воздушной молочной пеной.</small></li>
+            <li>Латте — 240 ₽ <button onclick="addToOrder(240)">+</button><br><small>Кофе в молочных объятиях: мягко и сладко!</small></li>
+            <li>Какао — 200 ₽ <button onclick="addToOrder(200)">+</button><br><small>Сладкий напиток со сливочным вкусом.</small></li>
+            <li>Раф — 280 ₽ <button onclick="addToOrder(280)">+</button><br><small>Сливочный кофе с ванильным ароматом.</small></li>
+            <li>Американо — 160 ₽ <button onclick="addToOrder(160)">+</button><br><small>Лёгкий и бодрящий кофе с горячей водой.</small></li>
+            <li>Чай с мятой — 140 ₽ <button onclick="addToOrder(140)">+</button><br><small>Свежий чай, который согревает и освежает.</small></li>
+            <li>Чизкейк — 250 ₽ <button onclick="addToOrder(250)">+</button><br><small>Нежный сырный десерт на хрустящей основе.</small></li>
+            <li>Горячий шоколад — 230 ₽ <button onclick="addToOrder(230)">+</button><br><small>Густой горячий шоколад, который согреет в любую погоду.</small></li>
         </ul>
         <p class="order">Сумма заказа: <span id="total">0</span> ₽</p>
         <button class="clear" onclick="clearOrder()">Очистить заказ</button>
+        <button class="checkout" onclick="checkout()">Оформить заказ</button>
+        <p id="message"></p>
         <h2>О нас</h2>
         <p>Мы небольшая уютная кофейня. Готовим кофе из свежих зёрен и печём десерты каждое утро.</p>
         <h2>Где нас найти</h2>
-        <p>ул. Примерная, 1. Открыто с 8:00 до 20:00.</p>
+        <div class="contacts">
+            <p>📍 ул. Примерная, 1</p>
+            <p>🕗 Ежедневно с 8:00 до 20:00</p>
+            <p>📞 +7 (000) 000-00-00</p>
+            <p>✉️ hello@example.com</p>
+        </div>
     </main>
     <footer>
         <p>© 2026 Кофейня «уют»</p>
@@ -136,6 +165,16 @@
         function clearOrder() {
             total = 0;
             document.getElementById("total").textContent = total;
+        }
+
+        function checkout() {
+            if (total === 0) {
+                document.getElementById("message").textContent = "Сначала выберите напитки 😊";
+            } else {
+                document.getElementById("message").textContent = "Спасибо! Ваш заказ на " + total + " ₽ принят.";
+                total = 0;
+                document.getElementById("total").textContent = total;
+            }
         }
     </script>
 </body>
