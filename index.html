@@ -40,6 +40,18 @@
             color: #3b2a20;
         }
 
+        li button {
+            float: right;
+            background-color: #6f4e37;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
         .button {
             display: inline-block;
             background-color: #6f4e37;
@@ -48,6 +60,20 @@
             border-radius: 25px;
             text-decoration: none;
             font-weight: bold;
+        }
+
+        .order {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .clear {
+            background-color: #8b5e3c;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            cursor: pointer;
         }
 
         footer {
@@ -71,13 +97,14 @@
         <ul>
             <li>Эспрессо — 150 ₽ <button onclick="addToOrder(150)">+</button></li>
             <li>Капучино — 220 ₽ <button onclick="addToOrder(220)">+</button></li>
-            <li>Латте — 240 ₽</li>
-            <li>Какао — 200 ₽</li>
-            <li>Американо — 160 ₽</li>
-            <li>Чай с мятой — 140 ₽</li>
-            <li>Чизкейк — 250 ₽</li>
+            <li>Латте — 240 ₽ <button onclick="addToOrder(240)">+</button></li>
+            <li>Какао — 200 ₽ <button onclick="addToOrder(200)">+</button></li>
+            <li>Американо — 160 ₽ <button onclick="addToOrder(160)">+</button></li>
+            <li>Чай с мятой — 140 ₽ <button onclick="addToOrder(140)">+</button></li>
+            <li>Чизкейк — 250 ₽ <button onclick="addToOrder(250)">+</button></li>
         </ul>
-        <p>Сумма заказа: <span id="total">0</span> ₽</p>
+        <p class="order">Сумма заказа: <span id="total">0</span> ₽</p>
+        <button class="clear" onclick="clearOrder()">Очистить заказ</button>
         <h2>О нас</h2>
         <p>Мы небольшая уютная кофейня. Готовим кофе из свежих зёрен и печём десерты каждое утро.</p>
         <h2>Где нас найти</h2>
@@ -92,6 +119,11 @@
 
         function addToOrder(price) {
             total = total + price;
+            document.getElementById("total").textContent = total;
+        }
+
+        function clearOrder() {
+            total = 0;
             document.getElementById("total").textContent = total;
         }
     </script>
