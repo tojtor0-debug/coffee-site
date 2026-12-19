@@ -38,7 +38,6 @@
             margin-bottom: 8px;
             border-radius: 20px;
             color: #3b2a20;
-
         }
 
         .button {
@@ -59,7 +58,6 @@
             color: #8b5e3c;
         }
     </style>
-
 </head>
 
 <body>
@@ -69,17 +67,17 @@
         <a class="button" href="#menu">Смотреть меню</a>
     </header>
     <main>
-
         <h2 id="menu">Наше меню</h2>
         <ul>
-            <li>Эспрессо — 150 ₽</li>
-            <li>Капучино — 220 ₽</li>
+            <li>Эспрессо — 150 ₽ <button onclick="addToOrder(150)">+</button></li>
+            <li>Капучино — 220 ₽ <button onclick="addToOrder(220)">+</button></li>
             <li>Латте — 240 ₽</li>
             <li>Какао — 200 ₽</li>
             <li>Американо — 160 ₽</li>
             <li>Чай с мятой — 140 ₽</li>
             <li>Чизкейк — 250 ₽</li>
         </ul>
+        <p>Сумма заказа: <span id="total">0</span> ₽</p>
         <h2>О нас</h2>
         <p>Мы небольшая уютная кофейня. Готовим кофе из свежих зёрен и печём десерты каждое утро.</p>
         <h2>Где нас найти</h2>
@@ -88,6 +86,15 @@
     <footer>
         <p>© 2026 Кофейня «уют»</p>
     </footer>
+
+    <script>
+        let total = 0;
+
+        function addToOrder(price) {
+            total = total + price;
+            document.getElementById("total").textContent = total;
+        }
+    </script>
 </body>
 
 </html>
